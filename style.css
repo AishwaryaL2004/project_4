@@ -1,0 +1,207 @@
+* { box-sizing: border-box; }
+html,body { height: 100%; margin: 0; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; color: #222; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+
+:root{
+  --dark: #323232;
+  --muted: #7a7a7a;
+  --bg: #f4f4f4;
+  --card-bg: #ffffff;
+  --accent: #6678f3;
+  --accent-2: #6d7ef6;
+  --pill: #ff7f7f;
+  --success: #3bbf8a;
+  --shadow: 0 10px 20px rgba(25,25,40,0.08);
+}
+
+.container { max-width: 1100px; margin: 0 auto; padding: 28px; }
+
+
+.site-header {
+  background: var(--dark);
+  color: #fff;
+  padding: 10px;
+  text-align: center;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.12);
+}
+
+.site-header h1 { margin: 0; font-family: 'Montserrat', sans-serif; font-weight: 800; letter-spacing: 0.3px; font-size: 26px;font-family: google; }
+
+
+.cards {
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin: 28px 0 36px;
+}
+
+
+.card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 28px 22px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(0,0,0,0.04);
+  position: relative;
+  transition: transform 0.3s ease;
+  
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 15px black;
+}
+
+.card-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 16px;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+  animation :pulse 5s infinite;
+}
+
+@keyframes pulse{
+    0%, 100% {
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.5);
+    }
+
+}
+
+
+.badge-new { background: linear-gradient(180deg,#ff9b9b,#ff6f6f);transition: transform 0.3s ease;}
+.badge-popular { background: linear-gradient(180deg,#ff9b9b,#ff8b7f); }
+.badge-sale { background: linear-gradient(180deg,#ff9b9b,#ff7f7f); }
+
+
+.card-icon {
+  font-size: 44px;
+  margin: 8px 0 18px;
+  display: block;
+  animation :shake 5s infinite;
+}
+@keyframes shake{
+    0%, 100% {
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(10px);
+    }
+
+}
+
+.card-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  margin: 6px 0 10px;
+  color: #222;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 18px;
+  line-height: 1.45;
+}
+
+.card-price {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--accent);
+  font-size: 22px;
+  font-weight: 700;
+  margin: 10px 0 18px;
+}
+
+.btn {
+  background: linear-gradient(180deg,var(--accent), var(--accent-2));
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(102,120,243,0.18);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.btn:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(102,120,243,0.22); }
+
+.comparison-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 26px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(0,0,0,0.04);
+  margin-bottom: 36px;
+}
+
+.comparison-title {
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+  margin: 6px 0 20px;
+  font-size: 26px;
+}
+
+
+.comp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  box-shadow:0 15px 15px gray;
+}
+
+.comp-table thead th {
+  padding: 14px 18px;
+  background: linear-gradient(90deg, var(--accent) 0%, blue 100%);
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+}
+
+.comp-table thead th:first-child { text-align: center; width: 20%; }
+
+.comp-table tbody td {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  text-align: center;
+  color: #333;
+}
+
+
+.comp-table tbody tr td:first-child {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.star { color: #f4c542; margin-left: 6px; }
+
+.site-footer {
+  background: var(--dark);
+  color: #fff;
+  padding: 14px 10px;
+  text-align: center;
+  font-size: 14px;
+}
+
+
+@media (max-width: 1000px) {
+  .cards { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .container { padding-left: 18px; padding-right: 18px; }
+}
+
+@media (max-width: 640px) {
+  .cards { grid-template-columns: 1fr; }
+  .card { padding: 22px; }
+  .comp-table thead th { font-size: 13px; padding: 12px; }
+  .comp-table tbody td { padding: 12px; font-size: 14px; }
+  .comparison-title { font-size: 20px; }
+}
